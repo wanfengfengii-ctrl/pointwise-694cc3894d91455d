@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "api",
+  "setup": [],
+  "start": ["python3", "-B", "paired_lab.py", "serve", "${POINTWISE_HOST}", "${POINTWISE_PORT}"],
+  "readiness_path": "/counts",
+  "verify": ["python3", "-B", "check_project.py"],
+  "demo": ["python3", "-B", "-m", "demo"]
+}

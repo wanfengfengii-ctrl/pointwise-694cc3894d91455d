@@ -1,0 +1,18 @@
+{
+  "proof": {
+    "lesson": "morning",
+    "artwork": "willow-art",
+    "revision": "willow-v1",
+    "halves": {
+      "A": {"id": "willow-west", "seam": "river-notch"},
+      "B": {"id": "willow-east", "seam": "river-notch"}
+    }
+  },
+  "palette": {"lesson": "morning", "colors": ["蓝", "赭", "绿", "青"]},
+  "plans": [
+    {"id": "fixed-a", "lesson": "morning", "revision": "willow-v1", "station": "A", "options": [["赭"]]},
+    {"id": "fixed-b", "lesson": "morning", "revision": "willow-v1", "station": "B", "options": [["赭"]]},
+    {"id": "candidate-a", "lesson": "morning", "revision": "willow-v1", "station": "A", "options": [["蓝"], ["赭"]]},
+    {"id": "candidate-b", "lesson": "morning", "revision": "willow-v1", "station": "B", "options": [["蓝", "赭"]]}
+  ]
+}
