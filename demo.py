@@ -28,8 +28,8 @@ def request_json(base, path, body=None, *, key=None):
 
 
 @contextmanager
-def running_server(handler, database):
-    with open_server(handler, database, 0) as server:
+def running_server(handler, database, **attributes):
+    with open_server(handler, database, 0, **attributes) as server:
         thread = Thread(target=server.serve_forever, kwargs={'poll_interval': 0.02}, daemon=True)
         thread.start()
         try:

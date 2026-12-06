@@ -10,10 +10,11 @@ STATIONS = ('A', 'B')
 
 
 class BusinessError(Exception):
-    def __init__(self, code, message, status=400):
+    def __init__(self, code, message, status=400, extra=None):
         super().__init__(message)
         self.code = code
         self.status = status
+        self.extra = extra or {}
 
 
 def require_fields(value, required, optional=()):
@@ -90,7 +91,9 @@ class JsonHandler(BaseHTTPRequestHandler):
         try:
             value = action()
         except BusinessError as error:
-            self.respond(error.status, {'error': error.code, 'message': str(error)})
+            payload = {'error': error.code, 'message': str(error)}
+            payload.update(error.extra)
+            self.respond(error.status, payload)
         else:
             self.respond(200, record_data(value))
 
@@ -148,14 +151,16 @@ class JsonHandler(BaseHTTPRequestHandler):
         self.handle_business(action)
 
 
-def open_server(handler, database, port):
+def open_server(handler, database, port, **attributes):
     server = ThreadingHTTPServer(('127.0.0.1', port), handler)
     server.database = database
+    for name, value in attributes.items():
+        setattr(server, name, value)
     return server
 
 
-def serve(handler, database, port):
-    with open_server(handler, database, port) as server:
+def serve(handler, database, port, **attributes):
+    with open_server(handler, database, port, **attributes) as server:
         print(f'Listening on http://127.0.0.1:{server.server_port}', flush=True)
         try:
             server.serve_forever()
